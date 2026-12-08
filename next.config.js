@@ -54,6 +54,16 @@ const nextConfig = {
         permanent: false,
       },
       {
+        source: '/admin/news-desk/post',
+        destination: '/admin/news-room/post',
+        permanent: false,
+      },
+      {
+        source: '/admin/news-desk/create',
+        destination: '/admin/news-room/post',
+        permanent: false,
+      },
+      {
         source: '/admin/tenants/:id/branding',
         destination: '/admin/tenants/:id/domain-settings',
         permanent: false,
