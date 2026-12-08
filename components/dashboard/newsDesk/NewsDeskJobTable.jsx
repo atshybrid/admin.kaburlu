@@ -176,7 +176,7 @@ export default function NewsDeskJobTable({
                     {formatDeskDate(row.createdAt)}
                   </td>
                   <td className="px-2 py-3 text-right align-middle" onClick={(e) => e.stopPropagation()}>
-                    <Link href={`${basePath.replace(/\/$/, '')}/${row.jobId}`}>
+                    <Link href={jobReviewHref(basePath, row.jobId, row)}>
                       <Button
                         type="button"
                         variant="outline"
