@@ -17,7 +17,7 @@ export default function NewsDeskRecentIntakesList({ items, loading }) {
     return (
       <p className="text-sm text-slate-600 py-6 text-center border border-dashed border-slate-200 rounded-xl">
         No News Desk intakes yet.{' '}
-        <Link href="/admin/news-desk/create" className="text-brand font-medium hover:underline">
+        <Link href="/admin/news-room/post" className="text-brand font-medium hover:underline">
           Create intake
         </Link>
       </p>

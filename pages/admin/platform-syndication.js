@@ -18,7 +18,7 @@ function PlatformSyndicationInner() {
   useEffect(() => {
     if (!router.isReady || legacy) return
     if (canAccessNewsDesk(user)) {
-      router.replace('/admin/news-desk')
+      router.replace('/admin/news-room/post')
     }
   }, [router, router.isReady, legacy, user])
 
