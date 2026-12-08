@@ -3,6 +3,7 @@ import { useRouter } from 'next/router'
 import { Button, EmptyState, Spinner, StatusBadge } from '../../ui'
 import Pagination from '../../ui/Pagination.jsx'
 import { displayHeadline, formatDeskDate } from '../../../lib/newsDesk/formatDeskList'
+import { jobReviewHref } from '../../../lib/newsDesk/deskJobRoute'
 import NewsDeskPublishSummary from './NewsDeskPublishSummary'
 import NewsDeskQueueStageBadge from './NewsDeskQueueStageBadge'
 import { IconEye } from '../../ui/icons'
@@ -47,8 +48,9 @@ export default function NewsDeskJobTable({
   const router = useRouter()
   const totalPages = Math.max(1, Math.ceil((total || 0) / pageSize))
 
-  const openJob = (jobId) => {
-    if (jobId) router.push(`${basePath.replace(/\/$/, '')}/${jobId}`)
+  const openJob = (row) => {
+    const jobId = row?.jobId
+    if (jobId) router.push(jobReviewHref(basePath, jobId, row))
   }
 
   if (loading && !items.length) {
@@ -101,7 +103,7 @@ export default function NewsDeskJobTable({
             <button
               type="button"
               className="w-full text-left px-4 py-3.5 hover:bg-slate-50 active:bg-slate-100 transition-colors"
-              onClick={() => openJob(row.jobId)}
+              onClick={() => openJob(row)}
             >
               <p className="font-semibold text-slate-900 line-clamp-2 text-[15px] leading-snug">
                 {displayHeadline(row)}
@@ -148,7 +150,7 @@ export default function NewsDeskJobTable({
                   className={`group hover:bg-slate-50/80 cursor-pointer transition-colors ${
                     highlighted ? 'bg-brand/5 ring-1 ring-inset ring-brand/30' : ''
                   }`}
-                  onClick={() => openJob(row.jobId)}
+                  onClick={() => openJob(row)}
                 >
                   <td className="px-4 py-3 align-middle">
                     <p className="font-medium text-slate-900 line-clamp-2 leading-snug text-[13px] group-hover:text-brand">
